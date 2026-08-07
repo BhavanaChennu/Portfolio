@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — Bhavana Chennu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+    :root {
+        --bg: #ffffff;
+        --bg-soft: #f8f9fc;
+        --bg-card: #ffffff;
+        --text: #1a1a2e;
+        --text-soft: #4a4a5a;
+        --text-muted: #8a8a9a;
+        --accent: #7c3aed;
+        --accent-light: #a78bfa;
+        --accent-glow: rgba(124, 58, 237, 0.08);
+        --border: #e8e8f0;
+        --shadow: 0 2px 12px rgba(0,0,0,0.06);
+        --shadow-hover: 0 8px 30px rgba(124, 58, 237, 0.1);
+    }
+    [data-theme="dark"] {
+        --bg: #0f0f1a;
+        --bg-soft: #16162a;
+        --bg-card: #1e1e2e;
+        --text: #f0f0f5;
+        --text-soft: #b0b0c0;
+        --text-muted: #6a6a7a;
+        --accent: #a78bfa;
+        --accent-light: #c4b5fd;
+        --accent-glow: rgba(167, 139, 250, 0.1);
+        --border: #2a2a3a;
+        --shadow: 0 2px 12px rgba(0,0,0,0.2);
+        --shadow-hover: 0 8px 30px rgba(124, 58, 237, 0.15);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--bg); color: var(--text);
+        line-height: 1.6; transition: background 0.3s, color 0.3s;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Navbar */
+    .navbar {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+        background: rgba(255,255,255,0.9); backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+    }
+    [data-theme="dark"] .navbar { background: rgba(15,15,26,0.9); }
+    .nav-inner {
+        max-width: 1000px; margin: 0 auto;
+        padding: 0.8rem 1.5rem;
+        display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-logo { font-size: 1.3rem; font-weight: 800; color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+    .nav-links a {
+        color: var(--text-soft); font-weight: 500; font-size: 0.9rem;
+        transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .theme-btn {
+        background: var(--bg-soft); border: 1px solid var(--border);
+        color: var(--text); width: 36px; height: 36px;
+        border-radius: 50%; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        transition: all 0.2s; font-size: 0.9rem;
+    }
+    .theme-btn:hover { background: var(--accent); color: white; }
+    .mobile-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.3rem; cursor: pointer; }
+
+    /* Buttons */
+    .btn {
+        padding: 0.65rem 1.4rem; border-radius: 10px; font-weight: 600;
+        font-size: 0.88rem; display: inline-flex; align-items: center; gap: 0.4rem;
+        transition: all 0.2s; border: none; cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+    .btn-outline { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .reveal-item { opacity: 0; transform: translateY(22px); transition: opacity 0.35s ease, transform 0.35s ease; }
+    .reveal-item.visible { opacity: 1; transform: translateY(0); }
+
+    /* Footer */
+    footer { text-align: center; padding: 2rem 1.5rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.82rem; }
+    .f-social { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
+    .f-social a { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; color: var(--text-soft); font-size: 0.75rem; font-weight: 500; transition: all 0.2s; }
+    .f-social a i { width: 42px; height: 42px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: var(--text-soft); transition: all 0.2s; }
+    .f-social a:hover { color: var(--accent); }
+    .f-social a:hover i { background: var(--accent); color: white; border-color: var(--accent); transform: translateY(-2px); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .nav-links { display: none; position: absolute; top: 56px; left: 0; right: 0; background: var(--bg-soft); flex-direction: column; padding: 1rem; border-bottom: 1px solid var(--border); gap: 1rem; }
+        .nav-links.show { display: flex; }
+        .mobile-toggle { display: block; }
+    }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+        section { padding: 5rem 0; }
+        .section-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .section-title span { color: var(--accent); }
+        .section-sub { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 2rem; }
+        .about-text { color: var(--text-soft); font-size: 0.95rem; line-height: 1.7; margin-bottom: 2.5rem; max-width: 700px; }
+        .edu-item {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 12px; padding: 1rem; margin-bottom: 0.7rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .edu-item:hover { border-color: var(--accent); }
+        .edu-name { font-weight: 700; font-size: 0.9rem; }
+        .edu-school { color: var(--text-soft); font-size: 0.8rem; }
+        .edu-year { color: var(--text-muted); font-size: 0.75rem; }
+        .edu-badge {
+            background: var(--accent-glow); color: var(--accent);
+            padding: 0.2rem 0.7rem; border-radius: 50px;
+            font-size: 0.75rem; font-weight: 700;
+        }
+        .exp-item {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 12px; padding: 1.1rem; margin-bottom: 0.7rem;
+        }
+        .exp-item:hover { border-color: var(--accent); }
+        .exp-header { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.4rem; }
+        .exp-title { font-weight: 700; font-size: 0.92rem; }
+        .exp-company { color: var(--text-soft); font-size: 0.8rem; }
+        .exp-date { color: var(--accent); font-size: 0.72rem; font-weight: 600; background: var(--accent-glow); padding: 0.15rem 0.6rem; border-radius: 50px; }
+        .exp-desc { color: var(--text-soft); font-size: 0.82rem; padding-left: 0; list-style: none; }
+        .exp-desc li { padding-left: 1rem; position: relative; margin-bottom: 0.25rem; }
+        .exp-desc li::before { content: '•'; position: absolute; left: 0; color: var(--accent); }
+        .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.7rem; }
+        .cert-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 10px; padding: 0.9rem 1rem;
+            display: flex; align-items: center; gap: 0.8rem;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .cert-card:hover { border-color: var(--accent); transform: translateX(3px); }
+        .cert-icon {
+            width: 36px; height: 36px; border-radius: 8px;
+            background: linear-gradient(135deg, var(--accent), #c084fc);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 0.9rem; flex-shrink: 0;
+        }
+        .cert-info { flex: 1; min-width: 0; }
+        .cert-name { font-weight: 600; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cert-issuer { color: var(--text-muted); font-size: 0.72rem; }
+        .cert-date { color: var(--accent); font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+        .modal-overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+            z-index: 2000; align-items: center; justify-content: center; padding: 1rem;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-box {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 16px; max-width: 420px; width: 100%;
+            padding: 1.8rem; position: relative; animation: pop 0.25s ease;
+        }
+        @keyframes pop { from { opacity:0; transform:scale(0.95) } to { opacity:1; transform:scale(1) } }
+        .modal-close { position: absolute; top: 0.8rem; right: 0.8rem; width: 30px; height: 30px; border-radius: 50%; background: var(--bg-soft); border: 1px solid var(--border); color: var(--text); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+        .modal-close:hover { background: var(--accent); color: white; }
+        .modal-icon { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), #c084fc); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; margin-bottom: 0.8rem; }
+        .modal-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.2rem; }
+        .modal-issuer { color: var(--text-soft); font-size: 0.85rem; margin-bottom: 0.2rem; }
+        .modal-date { color: var(--accent); font-size: 0.8rem; font-weight: 600; margin-bottom: 0.8rem; }
+        .modal-desc { color: var(--text-soft); font-size: 0.85rem; margin-bottom: 1.2rem; line-height: 1.5; }
+        .modal-btn { display: inline-flex; align-items: center; gap: 0.3rem; background: var(--accent); color: white; padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem; transition: all 0.2s; }
+        .modal-btn:hover { transform: translateY(-1px); }
+    </style>
+</head>
+<body data-theme="light">
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">BC.</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><button class="theme-btn" onclick="toggleTheme()" title="Toggle theme"><i class="fas fa-moon" id="themeIcon"></i></button></li>
+            </ul>
+            <button class="mobile-toggle" onclick="toggleMobile()"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <section style="padding-top:7rem;">
+        <div class="container">
+            <h2 class="section-title">About <span>Me</span></h2>
+            <p class="section-sub">A passionate Computer Science Student,always eager to learn and build.</p>
+
+            <p class="about-text">
+                I'm <strong>Bhavana Chennu</strong>, a Computer Science Engineering student at <strong>Sri Vasavi Engineering College</strong>, pedatadepalli (2023–2027). With a strong academic foundation — <strong>99.83% in SSC</strong> and <strong>96.9% in Intermediate</strong> — I've carried that dedication into my engineering journey, maintaining a <strong>CGPA of 8.75</strong>. My passion lies at the intersection of <strong>Full Stack Development</strong> and <strong>Artificial Intelligence</strong>.
+            </p>
+
+            <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;">Education</h3>
+            <div class="edu-item">
+                <div>
+                    <div class="edu-name">B.Tech in Computer Science Engineering</div>
+                    <div class="edu-school">Sri Vasavi Engineering College, Peddatadepalli</div>
+                    <div class="edu-year">2023 – 2027</div>
+                </div>
+                <div class="edu-badge">CGPA 8.74</div>
+            </div>
+            <div class="edu-item">
+                <div>
+                    <div class="edu-name">Intermediate (MPC)</div>
+                    <div class="edu-school">Elite Junior College, Dubacherla</div>
+                    <div class="edu-year">2021 – 2023</div>
+                </div>
+                <div class="edu-badge">96.9%</div>
+            </div>
+            <div class="edu-item">
+                <div>
+                    <div class="edu-name">Secondary School Certificate (SSC)</div>
+                    <div class="edu-school">Elite Public School, Dubacherla</div>
+                    <div class="edu-year">2020 – 2021</div>
+                </div>
+                <div class="edu-badge">99.83%</div>
+            </div>
+
+            <h3 style="font-size: 1.1rem; font-weight: 700; margin: 2.5rem 0 1rem;">Experience</h3>
+            <div class="exp-item">
+                <div class="exp-header">
+                    <div><div class="exp-title">Java Programming Intern</div><div class="exp-company">ExcelR</div></div>
+                    <div class="exp-date">May – Jun 2026</div>
+                </div>
+                <ul class="exp-desc"><li>Intensive Java training covering core concepts, OOP, and real-world applications.</li></ul>
+            </div>
+            <div class="exp-item">
+                <div class="exp-header">
+                    <div><div class="exp-title">Testing Tools / Selenium & API Testing</div><div class="exp-company">ExcelR</div></div>
+                    <div class="exp-date">May – Jun 2026</div>
+                </div>
+                <ul class="exp-desc"><li>Learned Selenium with Java & Python for automated web testing and API testing.</li></ul>
+            </div>
+            <div class="exp-item">
+                <div class="exp-header">
+                    <div><div class="exp-title">Web Development Intern</div><div class="exp-company">HunarIntern · Remote</div></div>
+                    <div class="exp-date">Jun – Jul 2025</div>
+                </div>
+                <ul class="exp-desc"><li>Developed personal homepage, online course website, and Netflix clone using HTML, CSS, JavaScript.</li></ul>
+            </div>
+            <div class="exp-item">
+                <div class="exp-header">
+                    <div><div class="exp-title">Android Developer Virtual Intern</div><div class="exp-company">AICTE via Eduskills</div></div>
+                    <div class="exp-date">Sep 2024</div>
+                </div>
+                <ul class="exp-desc"><li>Completed virtual internship focused on Android application development fundamentals.</li></ul>
+            </div>
+
+            <h3 style="font-size: 1.1rem; font-weight: 700; margin: 2.5rem 0 1rem;">Certifications</h3>
+            <div class="cert-grid">
+                <div class="cert-card" onclick="openCert('sap_abap')">
+                    <div class="cert-icon"><i class="fas fa-code"></i></div>
+                    <div class="cert-info"><div class="cert-name">SAP Certified - Backend Developer - ABAP Cloud</div><div class="cert-issuer">SAP</div></div>
+                    <div class="cert-date">Aug 2026</div>
+                </div>
+                <div class="cert-card" onclick="openCert('mongodb')">
+                    <div class="cert-icon"><i class="fas fa-database"></i></div>
+                    <div class="cert-info"><div class="cert-name">MongoDB Associate Developer</div><div class="cert-issuer">MongoDB</div></div>
+                    <div class="cert-date">Jun 2026</div>
+                </div>
+                <div class="cert-card" onclick="openCert('mlpython')">
+                    <div class="cert-icon"><i class="fas fa-brain"></i></div>
+                    <div class="cert-info"><div class="cert-name">Machine Learning Using Python</div><div class="cert-issuer">Simplilearn</div></div>
+                    <div class="cert-date">Jun 2026</div>
+                </div>
+                <div class="cert-card" onclick="openCert('matlab')">
+                    <div class="cert-icon"><i class="fas fa-calculator"></i></div>
+                    <div class="cert-info"><div class="cert-name">MATLAB Onramp</div><div class="cert-issuer">MathWorks</div></div>
+                    <div class="cert-date">Jun 2026</div>
+                </div>
+                <div class="cert-card" onclick="openCert('genai')">
+                    <div class="cert-icon"><i class="fas fa-robot"></i></div>
+                    <div class="cert-info"><div class="cert-name">GenAI Powered Data Analytics</div><div class="cert-issuer">Forage</div></div>
+                    <div class="cert-date">Apr 2026</div>
+                </div>
+                <div class="cert-card" onclick="openCert('salesforce')">
+                    <div class="cert-icon"><i class="fab fa-salesforce"></i></div>
+                    <div class="cert-info"><div class="cert-name">Salesforce Agentforce Specialist</div><div class="cert-issuer">Salesforce</div></div>
+                    <div class="cert-date">Dec 2025</div>
+                </div>
+                <div class="cert-card" onclick="openCert('efset')">
+                    <div class="cert-icon"><i class="fas fa-language"></i></div>
+                    <div class="cert-info"><div class="cert-name">EFset English Certificate</div><div class="cert-issuer">EF</div></div>
+                    <div class="cert-date">Oct 2025</div>
+                </div>
+                <div class="cert-card" onclick="openCert('entrepreneurship')">
+                    <div class="cert-icon"><i class="fas fa-lightbulb"></i></div>
+                    <div class="cert-info"><div class="cert-name">Entrepreneurship</div><div class="cert-issuer">NPTEL</div></div>
+                    <div class="cert-date">Jul–Oct 2025</div>
+                </div>
+                 <div class="cert-card" onclick="openCert('iot')">
+                    <div class="cert-icon"><i class="fas fa-wifi"></i></div>
+                    <div class="cert-info"><div class="cert-name">Introduction to IoT</div><div class="cert-issuer">NPTEL</div></div>
+                    <div class="cert-date">Jan–Apr 2025</div>
+                </div>
+                <div class="cert-card" onclick="openCert('joypython')">
+                    <div class="cert-icon"><i class="fas fa-laptop-code"></i></div>
+                    <div class="cert-info"><div class="cert-name">Joy of Computing Using Python</div><div class="cert-issuer">NPTEL</div></div>
+                    <div class="cert-date">Jul–Oct 2024</div>
+                </div>
+                 <div class="cert-card" onclick="openCert('azure')">
+                    <div class="cert-icon"><i class="fas fa-cloud"></i></div>
+                    <div class="cert-info"><div class="cert-name">Azure AI Fundamentals</div><div class="cert-issuer">Microsoft</div></div>
+                    <div class="cert-date">Jun 2024</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="certModal" onclick="closeCert(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeCert()"><i class="fas fa-times"></i></button>
+            <div class="modal-icon" id="mIcon"><i class="fas fa-certificate"></i></div>
+            <div class="modal-title" id="mTitle">Title</div>
+            <div class="modal-issuer" id="mIssuer">Issuer</div>
+            <div class="modal-date" id="mDate">Date</div>
+            <div class="modal-desc" id="mDesc">Description</div>
+            <a href="#" class="modal-btn" id="mLink" target="_blank"><i class="fas fa-external-link-alt"></i> View Certificate</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="f-social">
+            <a href="https://github.com/BhavanaChennu" target="_blank" title="GitHub">
+                <i class="fab fa-github"></i>
+                <span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/bhavana-chennu/" target="_blank" title="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+                <span>LinkedIn</span>
+            </a>
+            <a href="https://leetcode.com/u/DWyO1VP7iv/" target="_blank" title="LeetCode">
+                <i class="fas fa-code"></i>
+                <span>LeetCode</span>
+            </a>
+            <a href="https://www.geeksforgeeks.org/profile/bhavanacwoxd?tab=activity" target="_blank" title="GeeksforGeeks">
+                <i class="fas fa-laptop-code"></i>
+                <span>GFG</span>
+            </a>
+            <a href="https://www.codechef.com/users/u23a81a0515" target="_blank" title="CodeChef">
+                <i class="fas fa-utensils"></i>
+                <span>CodeChef</span>
+            </a>
+        </div>
+        <p style="margin-top:0.3rem; font-size:0.75rem;">© 2026 Bhavana Chennu.</p>
+    </footer>
+
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('themeIcon');
+            const current = body.getAttribute('data-theme');
+            const next = current === 'light' ? 'dark' : 'light';
+            body.setAttribute('data-theme', next);
+            icon.className = next === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+            localStorage.setItem('theme', next);
+        }
+        const saved = localStorage.getItem('theme') || 'light';
+        document.body.setAttribute('data-theme', saved);
+        document.getElementById('themeIcon').className = saved === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+        function toggleMobile() {
+            document.getElementById('navLinks').classList.toggle('show');
+        }
+        function revealSequentially(selector, delay = 75) {
+            document.querySelectorAll(selector).forEach((el, index) => {
+                el.classList.add('reveal-item');
+                setTimeout(() => el.classList.add('visible'), index * delay);
+            });
+        }
+        revealSequentially('section .container > *', 70);
+
+        const certs = {
+            sap_abap: { title: 'SAP Certified - Backend Developer - ABAP Cloud (Beta Version)', issuer: 'SAP', date: 'August 2026', desc: 'Certified in backend development using ABAP Cloud, covering RESTful application programming, cloud-native development, and SAP BTP fundamentals.', link: 'https://www.credly.com/badges/67f26829-08f6-41ea-a43d-f231c8b453f0/public_url', icon: 'fa-code' },
+            azure: { title: 'Azure AI Fundamentals', issuer: 'Microsoft', date: 'June 15, 2024', desc: 'Demonstrated foundational knowledge of AI and ML concepts using Microsoft Azure services.', link: 'https://learn.microsoft.com/api/credentials/share/en-gb/BhavanaChennu-4315/F7A387CCA599B328?sharingId=D743A4211C832236', icon: 'fa-cloud' },
+            joypython: { title: 'The Joy of Computing Using Python', issuer: 'NPTEL (IIT Madras)', date: 'July – October 2024', desc: 'Comprehensive course covering Python programming fundamentals and computational thinking.', link: 'https://drive.google.com/file/d/1xerQlAs9nV-NcSjBI37_qCT5XLHrpmni/view?usp=drive_link', icon: 'fa-laptop-code' },
+            iot: { title: 'Introduction to Internet of Things', issuer: 'NPTEL (IIT Kharagpur)', date: 'January – April 2025', desc: 'Covered IoT architecture, sensor networks, communication protocols, and real-world applications.', link: 'https://drive.google.com/file/d/1RdYg8xzCMJfEt5CsfRCO0XFoUFLkajZV/view?usp=drive_link', icon: 'fa-wifi' },
+            entrepreneurship: { title: 'Entrepreneurship', issuer: 'NPTEL (IIT Kharagpur)', date: 'July – October 2025', desc: 'Learned entrepreneurial mindset, business model creation, startup strategies, and innovation frameworks.', link: 'https://drive.google.com/file/d/1iNr3aga72OhnfNyMMgkGOGJAat7ij-ZQ/view?usp=drive_link', icon: 'fa-lightbulb' },
+            efset: { title: 'EFset English Certificate', issuer: 'EF Education First', date: 'October 13, 2025', desc: 'Standardized English proficiency assessment certifying reading and listening skills.', link: 'https://drive.google.com/file/d/1ChyIvEKiEXbnEgh7OOZqQ8DXLRLSxHRL/view?usp=drive_link', icon: 'fa-language' },
+            salesforce: { title: 'Salesforce Certified Agentforce Specialist', issuer: 'Salesforce', date: 'December 13, 2025', desc: 'Certified in building and deploying AI-powered agents using Salesforce Agentforce platform.', link: 'https://drive.google.com/file/d/1jGDpikWTkcB4-DYSYo-dJQSOHx4J-UzH/view?usp=drive_link', icon: 'fa-salesforce' },
+            genai: { title: 'GenAI Powered Data Analytics Job Simulation', issuer: 'Forage', date: 'April 20, 2026', desc: 'Completed virtual job simulation using Generative AI for data analysis and business insights.', link: 'https://www.thttps://www.theforage.com/completion-certificates/ifobHAoMjQs9s6bKS/gMTdCXwDdLYoXZ3wG_ifobHAoMjQs9s6bKS_69c2752782113343293393cf_1776705654265_completion_certificate.pdfheforage.com/', icon: 'fa-robot' },
+            mlpython: { title: 'Machine Learning Using Python', issuer: 'Simplilearn', date: 'June 8, 2026', desc: 'Comprehensive training in supervised and unsupervised learning with Python-based ML implementation.', link: 'https://www.simplihttps://drive.google.com/file/d/1KsQ0KAPfAWTrOtQad3WWe3khOXSPPKY-/view?usp=drive_linklearn.com/', icon: 'fa-brain' },
+            matlab: { title: 'MATLAB Onramp', issuer: 'MathWorks', date: 'June 2, 2026', desc: 'Introduction to MATLAB programming, data analysis, visualization, and scripting fundamentals.', link: 'https://matlab.mathworhttps://drive.google.com/file/d/11_JIoCH4fPfjjj7XsbBHOOl6Zb9-sfDt/view?usp=drive_linkks.com/', icon: 'fa-calculator' },
+            mongodb: { title: 'MongoDB Certified Associate Developer', issuer: 'MongoDB', date: 'June 28, 2026', desc: 'Certified in MongoDB data modeling, CRUD operations, aggregation pipelines, and app development.', link: 'https://www.mongodb.com/certihttps://learn.mongodb.com/c/AP_zYNWvQg6hpMXeG17NlAfication', icon: 'fa-database' }
+        };
+
+        function openCert(key) {
+            const c = certs[key]; if (!c) return;
+            document.getElementById('mTitle').textContent = c.title;
+            document.getElementById('mIssuer').textContent = c.issuer;
+            document.getElementById('mDate').textContent = c.date;
+            document.getElementById('mDesc').textContent = c.desc;
+            document.getElementById('mLink').href = c.link;
+            document.getElementById('mIcon').innerHTML = '<i class="fas ' + c.icon + '"></i>';
+            document.getElementById('certModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeCert(e) {
+            if (e && e.target !== document.getElementById('certModal')) return;
+            document.getElementById('certModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCert(); });
+    </script>
+</body>
+</html>
