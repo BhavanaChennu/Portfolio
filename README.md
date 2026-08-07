@@ -35,40 +35,6 @@ portfolio/
 
 ---
 
-## 📂 Sections
-
-### 🏠 Home
-- Hero section with animated "Open to internships" badge
-- Quick stats (CGPA, Certifications, Internships)
-- Complete **Tech Stack** showcase with categorized skill tags
-- Direct Resume download & GitHub links
-
-### 👤 About
-- Academic background (B.Tech CSE, CGPA 8.75)
-- Professional experience (ExcelR, HunarIntern, AICTE)
-- **12+ Certifications** including SAP, MongoDB, Azure AI, Salesforce, NPTEL & more
-- Interactive modal popups for every certificate
-
-### 🚀 Projects
-
-| Category | Projects |
-|----------|----------|
-| **🤝 Team Collaboration** | AcnePilot (AI acne detection), Flipkart Clone |
-| **💼 Internship — HunarIntern** | Portfolio Website, Online Course Platform, Netflix Clone |
-| **🧑‍💻 Independent Work** | ML Campus Placement Predictor, NLP Sentiment Analysis & POS Tagger, Developer Portfolio |
-
-Each project card includes:
-- Detailed description
-- Tech stack tags
-- Role indicator (Team / Solo)
-- GitHub & Live Demo links
-
-### 📬 Contact
-- Functional contact form
-- Direct email, phone, LinkedIn & GitHub links
-
----
-
 ## 🚀 Deployment
 
 This portfolio is deployed on **[Vercel](https://vercel.com)** for fast, free, and automatic CI/CD.
