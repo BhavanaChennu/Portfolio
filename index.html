@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -64,7 +65,14 @@
     .f-social a:hover { color: var(--accent); }
     .f-social a:hover i { background: var(--accent); color: white; border-color: var(--accent); transform: translateY(-2px); }
 
-    @media (max-width: 768px) { .nav-links { display: none; position: absolute; top: 56px; left: 0; right: 0; background: var(--bg-soft); flex-direction: column; padding: 1rem; border-bottom: 1px solid var(--border); gap: 1rem; } .nav-links.show { display: flex; } .mobile-toggle { display: block; } }
+    @media (max-width: 768px) {
+        .nav-links { display: none; position: absolute; top: 56px; left: 0; right: 0; background: var(--bg-soft); flex-direction: column; padding: 1rem; border-bottom: 1px solid var(--border); gap: 1rem; }
+        .nav-links.show { display: flex; }
+        .mobile-toggle { display: block; }
+        #homeHeroSection > div { grid-template-columns: 1fr !important; text-align: center; }
+        #homeHeroSection > div > div:first-child p { margin-left: auto; margin-right: auto; }
+        #homeHeroSection > div > div:first-child > div { justify-content: center; }
+    }
     @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
     </style>
 </head>
@@ -88,26 +96,25 @@
             <div class="reveal-item">
                 <div style="display:inline-flex; align-items:center; gap:0.4rem; background:var(--accent-glow); color:var(--accent); border:1px solid var(--accent-glow); padding:0.35rem 0.9rem; border-radius:50px; font-size:0.78rem; font-weight:600; margin-bottom:1rem;">
                     <span style="width:6px; height:6px; background:var(--accent); border-radius:50%; animation:blink 2s infinite;"></span>
-                    Open to internships
+                    Open to opportunities
                 </div>
                 <h1 style="font-size:2.8rem; font-weight:800; line-height:1.1; margin-bottom:0.6rem;">Hi, I'm <span style="color:var(--accent);">Bhavana Chennu</span></h1>
                 <p style="font-size:1.1rem; color:var(--text-soft); margin-bottom:0.8rem;">Full Stack Developer &amp; AI Enthusiast</p>
                 <p style="color:var(--text-muted); font-size:0.95rem; max-width:450px; margin-bottom:1.5rem;">
-                    I build several web applications — from ML-powered tools to full-stack systems. Currently pursuing B.Tech CSE with a CGPA of 8.75, always looking for the next interesting problem to solve.
+                    I build full-stack web applications and AI-powered solutions. Currently pursuing B.Tech in Computer Science and Engineering with a CGPA of 8.75, and exploring ways to combine software development with AI.
                 </p>
                 <div style="display:flex; gap:0.7rem; flex-wrap:wrap;">
                     <a href="projects.html" class="btn btn-primary"><i class="fas fa-rocket"></i> View Projects</a>
-                    <a href="https://drive.google.com/uc?export=download&id=1LuLe1yBg-0dTgu57p49zdC0ByTzAqISz" class="btn btn-outline" download><i class="fas fa-file-alt"></i>  Resume</a>
-                    <a href="https://github.com/BhavanaChennu" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i>  GitHub</a>
+                    <a href="BHAVANACHENNU_RESUME.pdf" class="btn btn-outline" download><i class="fas fa-file-alt"></i> Resume</a>
+                    <a href="https://github.com/BhavanaChennu" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="fab fa-github"></i> GitHub</a>
                 </div>
                 <div style="display:flex; gap:2rem; margin-top:2rem;">
                     <div><div style="font-size:1.6rem; font-weight:800; color:var(--accent);">8.75</div><div style="font-size:0.75rem; color:var(--text-muted);">CGPA</div></div>
-                    <div><div style="font-size:1.6rem; font-weight:800; color:var(--accent);">10+</div><div style="font-size:0.75rem; color:var(--text-muted);">Certifications</div></div>
-                    <div><div style="font-size:1.6rem; font-weight:800; color:var(--accent);">4+</div><div style="font-size:0.75rem; color:var(--text-muted);">Internships</div></div>
+                    <div><div style="font-size:1.6rem; font-weight:800; color:var(--accent);">2027</div><div style="font-size:0.75rem; color:var(--text-muted);">Graduating</div></div>
                 </div>
             </div>
-            <div style="display:flex; justify-content:center;" class="reveal-item">
-                <img src="https://ui-avatars.com/api/?name=Bhavana+Chennu&amp;background=7c3aed&amp;color=fff&amp;size=400&amp;font-size=0.35" alt="Bhavana Chennu" style="width:260px; height:260px; border-radius:50%; object-fit:cover; border:3px solid var(--accent); box-shadow:var(--shadow-hover);">
+           <div style="display:flex; justify-content:center;" class="reveal-item">
+             <img src="profile.jpeg" alt="Bhavana Chennu - Profile Photo" style="width:260px; height:260px; border-radius:50%; object-fit:cover; border:3px solid var(--accent); box-shadow:var(--shadow-hover);">
             </div>
         </div>
     </section>
@@ -122,27 +129,37 @@
                     <span class="tech-tag">Java</span>
                     <span class="tech-tag">Python</span>
                     <span class="tech-tag">JavaScript</span>
+                    <span class="tech-tag">SQL</span>
                 </div>
             </div>
 
             <div class="tech-group reveal-item">
                 <div class="tech-label">Frameworks & Libraries</div>
                 <div class="tech-tags">
+                    <span class="tech-tag">Spring Boot</span>
                     <span class="tech-tag">React</span>
-                    <span class="tech-tag">Node.js</span>
-                    <span class="tech-tag">Express.js</span>
-                    <span class="tech-tag">Tailwind CSS</span>
+                    <span class="tech-tag">REST APIs</span>
                     <span class="tech-tag">Scikit-learn</span>
                     <span class="tech-tag">Streamlit</span>
                 </div>
             </div>
 
             <div class="tech-group reveal-item">
-                <div class="tech-label">Databases & Cloud</div>
+                <div class="tech-label">AI & Integrations</div>
                 <div class="tech-tags">
-                    <span class="tech-tag">MongoDB</span>
+                    <span class="tech-tag">Groq API</span>
+                    <span class="tech-tag">Hugging Face</span>
+                    <span class="tech-tag">Machine Learning</span>
+                    <span class="tech-tag">Natural Language Processing</span>
+                </div>
+            </div>
+
+            <div class="tech-group reveal-item">
+                <div class="tech-label">Databases</div>
+                <div class="tech-tags">
                     <span class="tech-tag">MySQL</span>
-                    <span class="tech-tag">MongoDB Atlas</span>
+                    <span class="tech-tag">PostgreSQL</span>
+                    <span class="tech-tag">MongoDB</span>
                 </div>
             </div>
 
@@ -153,6 +170,8 @@
                     <span class="tech-tag">GitHub</span>
                     <span class="tech-tag">Postman</span>
                     <span class="tech-tag">VS Code</span>
+                    <span class="tech-tag">Eclipse</span>
+                    <span class="tech-tag">IntelliJ IDEA</span>
                     <span class="tech-tag">Jupyter Notebook</span>
                     <span class="tech-tag">Google Colab</span>
                     <span class="tech-tag">MongoDB Compass</span>
@@ -163,23 +182,23 @@
 
     <footer>
         <div class="f-social">
-            <a href="https://github.com/BhavanaChennu" target="_blank" title="GitHub">
+            <a href="https://github.com/BhavanaChennu" target="_blank" rel="noopener noreferrer" title="GitHub">
                 <i class="fab fa-github"></i>
                 <span>GitHub</span>
             </a>
-            <a href="https://www.linkedin.com/in/bhavana-chennu/" target="_blank" title="LinkedIn">
+            <a href="https://www.linkedin.com/in/bhavana-chennu/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
                 <i class="fab fa-linkedin-in"></i>
                 <span>LinkedIn</span>
             </a>
-            <a href="https://leetcode.com/u/DWyO1VP7iv/" target="_blank" title="LeetCode">
+            <a href="https://leetcode.com/u/DWyO1VP7iv/" target="_blank" rel="noopener noreferrer" title="LeetCode">
                 <i class="fas fa-code"></i>
                 <span>LeetCode</span>
             </a>
-            <a href="https://www.geeksforgeeks.org/profile/bhavanacwoxd?tab=activity" target="_blank" title="GeeksforGeeks">
+            <a href="https://www.geeksforgeeks.org/profile/bhavanacwoxd?tab=activity" target="_blank" rel="noopener noreferrer" title="GeeksforGeeks">
                 <i class="fas fa-laptop-code"></i>
                 <span>GFG</span>
             </a>
-            <a href="https://www.codechef.com/users/u23a81a0515" target="_blank" title="CodeChef">
+            <a href="https://www.codechef.com/users/u23a81a0515" target="_blank" rel="noopener noreferrer" title="CodeChef">
                 <i class="fas fa-utensils"></i>
                 <span>CodeChef</span>
             </a>
@@ -197,17 +216,21 @@
             icon.className = next === 'light' ? 'fas fa-moon' : 'fas fa-sun';
             localStorage.setItem('theme', next);
         }
+
         const saved = localStorage.getItem('theme') || 'light';
         document.body.setAttribute('data-theme', saved);
         document.getElementById('themeIcon').className = saved === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+
         function toggleMobile() {
             document.getElementById('navLinks').classList.toggle('show');
         }
+
         function revealSequentially(selector, delay = 75) {
             document.querySelectorAll(selector).forEach((el, index) => {
                 setTimeout(() => el.classList.add('visible'), index * delay);
             });
         }
+
         revealSequentially('#homeHeroSection .reveal-item, #homeSkillsSection .reveal-item', 90);
     </script>
 </body>
