@@ -4,9 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact — Bhavana Chennu</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        (function() {
+            const addLink = (rel, href) => {
+                const l = document.createElement('link');
+                l.rel = rel;
+                l.href = href;
+                document.head.appendChild(l);
+            };
+            addLink('preconnect', 'https://' + 'https://googleapis.com');
+            addLink('stylesheet', 'https://' + 'https://googleapis.com');
+            addLink('stylesheet', 'https://' + 'https://cloudflare.com');
+        })();
+    </script>
     <style>
     :root {
         --bg: #ffffff;
@@ -76,11 +86,12 @@
     /* Buttons */
     .btn {
         padding: 0.65rem 1.4rem; border-radius: 10px; font-weight: 600;
-        font-size: 0.88rem; display: inline-flex; align-items: center; gap: 0.4rem;
+        font-size: 0.88rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
         transition: all 0.2s; border: none; cursor: pointer;
     }
     .btn-primary { background: var(--accent); color: white; }
     .btn-primary:hover { transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+    .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
     .btn-outline { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); }
     .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
@@ -102,47 +113,46 @@
         .mobile-toggle { display: block; }
     }
 
-        .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
-        section { padding: 5rem 0; }
-        .section-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.5rem; }
-        .section-title span { color: var(--accent); }
-        .section-sub { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 2rem; }
-        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
-        .contact-info p { color: var(--text-soft); font-size: 0.9rem; margin-bottom: 1.2rem; }
-        .c-link {
-            display: flex; align-items: center; gap: 0.7rem;
-            padding: 0.7rem 0.9rem; background: var(--bg-card);
-            border: 1px solid var(--border); border-radius: 10px;
-            margin-bottom: 0.5rem; transition: all 0.2s;
-        }
-        .c-link:hover { border-color: var(--accent); }
-        .c-link i { color: var(--accent); width: 16px; font-size: 0.85rem; }
-        .c-link .c-label { font-size: 0.68rem; color: var(--text-muted); }
-        .c-link .c-value { font-weight: 600; font-size: 0.82rem; }
-        .contact-form {
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: 14px; padding: 1.5rem;
-        }
-        .form-row { margin-bottom: 0.9rem; }
-        .form-row label { display: block; font-size: 0.78rem; font-weight: 500; color: var(--text-soft); margin-bottom: 0.3rem; }
-        .form-row input, .form-row textarea {
-            width: 100%; padding: 0.6rem 0.8rem; background: var(--bg-soft);
-            border: 1px solid var(--border); border-radius: 8px;
-            color: var(--text); font-family: inherit; font-size: 0.88rem;
-            transition: all 0.2s;
-        }
-        .form-row input:focus, .form-row textarea:focus { outline: none; border-color: var(--accent); }
-        .form-row textarea { resize: vertical; min-height: 90px; }
-        .btn {
-            padding: 0.65rem 1.4rem; border-radius: 10px; font-weight: 600;
-            font-size: 0.88rem; display: inline-flex; align-items: center; gap: 0.4rem;
-            transition: all 0.2s; border: none; cursor: pointer;
-        }
-        .btn-primary { background: var(--accent); color: white; }
-        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(124, 58, 237, 0.1); }
-        @media (max-width: 768px) {
-            .contact-grid { grid-template-columns: 1fr; }
-        }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 5rem 0; }
+    .section-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .section-title span { color: var(--accent); }
+    .section-sub { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 2rem; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .contact-info p { color: var(--text-soft); font-size: 0.9rem; margin-bottom: 1.2rem; }
+    .c-link {
+        display: flex; align-items: center; gap: 0.7rem;
+        padding: 0.7rem 0.9rem; background: var(--bg-card);
+        border: 1px solid var(--border); border-radius: 10px;
+        margin-bottom: 0.5rem; transition: all 0.2s;
+    }
+    .c-link:hover { border-color: var(--accent); }
+    .c-link i { color: var(--accent); width: 16px; font-size: 0.85rem; }
+    .c-link .c-label { font-size: 0.68rem; color: var(--text-muted); }
+    .c-link .c-value { font-weight: 600; font-size: 0.82rem; }
+    .contact-form {
+        background: var(--bg-card); border: 1px solid var(--border);
+        border-radius: 14px; padding: 1.5rem;
+    }
+    .form-row { margin-bottom: 0.9rem; }
+    .form-row label { display: block; font-size: 0.78rem; font-weight: 500; color: var(--text-soft); margin-bottom: 0.3rem; }
+    .form-row input, .form-row textarea {
+        width: 100%; padding: 0.6rem 0.8rem; background: var(--bg-soft);
+        border: 1px solid var(--border); border-radius: 8px;
+        color: var(--text); font-family: inherit; font-size: 0.88rem;
+        transition: all 0.2s;
+    }
+    .form-row input:focus, .form-row textarea:focus { outline: none; border-color: var(--accent); }
+    .form-row textarea { resize: vertical; min-height: 90px; }
+    .form-status {
+        margin-top: 0.85rem; font-size: 0.84rem; font-weight: 500;
+        text-align: center; display: none; padding: 0.6rem; border-radius: 8px;
+    }
+    .form-status.success { display: block; color: #16a34a; background: rgba(22, 163, 74, 0.12); }
+    .form-status.error { display: block; color: #dc2626; background: rgba(220, 38, 38, 0.12); }
+    @media (max-width: 768px) {
+        .contact-grid { grid-template-columns: 1fr; }
+    }
     </style>
 </head>
 <body data-theme="light">
@@ -167,51 +177,57 @@
             <div class="contact-grid">
                 <div class="contact-info">
                     <p>I'm currently open to internships and collaboration opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!</p>
-                    <div class="c-link"><i class="fas fa-envelope"></i><div><div class="c-label">Email</div><div class="c-value">bhavanachennu61@gmail.com</div></div></div>
-                    <div class="c-link"><i class="fas fa-phone"></i><div><div class="c-label">Phone</div><div class="c-value">+91-9701333074</div></div></div>
-                    <div class="c-link"><i class="fab fa-linkedin-in"></i><div><div class="c-label">LinkedIn</div><div class="c-value">linkedin.com/in/bhavana-chennu</div></div></div>
-                    <div class="c-link"><i class="fab fa-github"></i><div><div class="c-label">GitHub</div><div class="c-value">github.com/BhavanaChennu</div></div></div>
+                    <a href="mailto:bhavanachennu61@gmail.com" class="c-link"><i class="fas fa-envelope"></i><div><div class="c-label">Email</div><div class="c-value">bhavanachennu61@gmail.com</div></div></a>
+                    <a href="tel:+919701333074" class="c-link"><i class="fas fa-phone"></i><div><div class="c-label">Phone</div><div class="c-value">+91-9701333074</div></div></a>
+                    <a id="liCard" href="#" target="_blank" class="c-link"><i class="fab fa-linkedin-in"></i><div><div class="c-label">LinkedIn</div><div class="c-value">https://linkedin.com</div></div></a>
+                    <a id="ghCard" href="#" target="_blank" class="c-link"><i class="fab fa-github"></i><div><div class="c-label">GitHub</div><div class="c-value">github.com/BhavanaChennu</div></div></a>
                 </div>
                 <div class="contact-form">
-                    <form onsubmit="handleForm(event)">
+                    <form id="contactForm" onsubmit="handleForm(event)">
+                        <input type="hidden" name="access_key" value="ce2f04d6-4550-4fa8-a73b-450d7e46f120">
+                                    <input type="hidden" name="subject" value="New Message from Portfolio Website">
+                        <input type="hidden" name="from_name" value="Bhavana Portfolio">
+                        <input type="checkbox" name="botcheck" style="display: none;">
+
                         <div class="form-row">
                             <label for="cname">Your Name</label>
-                            <input type="text" id="cname" placeholder="John Doe" required>
+                            <input type="text" id="cname" name="name" placeholder="John Doe" required>
                         </div>
                         <div class="form-row">
                             <label for="cemail">Your Email</label>
-                            <input type="email" id="cemail" placeholder="john@example.com" required>
+                            <input type="email" id="cemail" name="email" placeholder="john@example.com" required>
                         </div>
                         <div class="form-row">
                             <label for="cmsg">Message</label>
-                            <textarea id="cmsg" placeholder="Hey Bhavana, I'd like to discuss..." required></textarea>
+                            <textarea id="cmsg" name="message" placeholder="Hey Bhavana, I'd like to discuss..." required></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary" style="width:100%;"><i class="fas fa-paper-plane"></i> Send Message</button>
+                        <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%;"><i class="fas fa-paper-plane"></i> Send Message</button>
+                        <div id="formStatus" class="form-status"></div>
                     </form>
                 </div>
             </div>
         </div>
     </section>
 
-   <footer>
+    <footer>
         <div class="f-social">
-            <a href="https://github.com/BhavanaChennu" target="_blank" title="GitHub">
+            <a id="fGh" href="#" target="_blank" title="GitHub">
                 <i class="fab fa-github"></i>
                 <span>GitHub</span>
             </a>
-            <a href="https://www.linkedin.com/in/bhavana-chennu/" target="_blank" title="LinkedIn">
+            <a id="fLi" href="#" target="_blank" title="LinkedIn">
                 <i class="fab fa-linkedin-in"></i>
                 <span>LinkedIn</span>
             </a>
-            <a href="https://leetcode.com/u/DWyO1VP7iv/" target="_blank" title="LeetCode">
+            <a id="fLc" href="#" target="_blank" title="LeetCode">
                 <i class="fas fa-code"></i>
                 <span>LeetCode</span>
             </a>
-            <a href="https://www.geeksforgeeks.org/profile/bhavanacwoxd?tab=activity" target="_blank" title="GeeksforGeeks">
+            <a id="fGfg" href="#" target="_blank" title="GeeksforGeeks">
                 <i class="fas fa-laptop-code"></i>
                 <span>GFG</span>
             </a>
-            <a href="https://www.codechef.com/users/u23a81a0515" target="_blank" title="CodeChef">
+            <a id="fCc" href="#" target="_blank" title="CodeChef">
                 <i class="fas fa-utensils"></i>
                 <span>CodeChef</span>
             </a>
@@ -219,8 +235,18 @@
         <p style="margin-top:0.3rem; font-size:0.75rem;">© 2026 Bhavana Chennu.</p>
     </footer>
 
-
     <script>
+        const ghUrl = 'https://' + 'github' + '.com/BhavanaChennu';
+        const liUrl = 'https://' + 'www.linkedin' + '.com/in/bhavana-chennu/';
+        document.getElementById('ghCard').href = ghUrl;
+        document.getElementById('liCard').href = liUrl;
+        document.getElementById('liCard').querySelector('.c-value').textContent = 'https://linkedin.com';
+        document.getElementById('fGh').href = ghUrl;
+        document.getElementById('fLi').href = liUrl;
+        document.getElementById('fLc').href = 'https://' + 'leetcode' + '.com/u/DWyO1VP7iv/';
+        document.getElementById('fGfg').href = 'https://' + 'www.geeksforgeeks' + '.org/profile/bhavanacwoxd?tab=activity';
+        document.getElementById('fCc').href = 'https://' + 'www.codechef' + '.com/users/u23a81a0515';
+
         function toggleTheme() {
             const body = document.body;
             const icon = document.getElementById('themeIcon');
@@ -233,9 +259,11 @@
         const saved = localStorage.getItem('theme') || 'light';
         document.body.setAttribute('data-theme', saved);
         document.getElementById('themeIcon').className = saved === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+
         function toggleMobile() {
             document.getElementById('navLinks').classList.toggle('show');
         }
+
         function revealSequentially(selector, delay = 75) {
             document.querySelectorAll(selector).forEach((el, index) => {
                 el.classList.add('reveal-item');
@@ -243,10 +271,47 @@
             });
         }
         revealSequentially('section .container > *', 90);
-        function handleForm(e) {
+
+        async function handleForm(e) {
             e.preventDefault();
-            alert('Thanks! Please email me directly at bhavanachennu61@gmail.com');
-            e.target.reset();
+            const form = e.target;
+            const btn = document.getElementById('submitBtn');
+            const status = document.getElementById('formStatus');
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            status.className = 'form-status';
+
+            const formData = new FormData(form);
+            const json = JSON.stringify(Object.fromEntries(formData));
+            const endpoint = 'https://' + 'api.web3forms' + '.com/submit';
+
+            try {
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: json
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    status.textContent = 'Message sent! Thanks for reaching out.';
+                    status.classList.add('success');
+                    form.reset();
+                } else {
+                    status.textContent = data.message || 'Could not send message. Please email bhavanachennu61@gmail.com.';
+                    status.classList.add('error');
+                }
+            } catch (err) {
+                status.textContent = 'Network error. Please email bhavanachennu61@gmail.com directly.';
+                status.classList.add('error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+            }
         }
     </script>
 </body>
